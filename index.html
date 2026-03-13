@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Academy - Learn to Trade</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-brand">
+            <div class="logo">TA</div>
+            <span class="brand-name">Trading Academy</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="learn">Learn</a>
+            <a href="#" class="nav-link" data-page="simulator">Simulator</a>
+            <a href="#" class="nav-link" data-page="quiz">Quiz</a>
+            <a href="#" class="nav-link" data-page="glossary">Glossary</a>
+        </div>
+    </nav>
+
+    <main id="app">
+        <!-- Home Page -->
+        <div id="page-home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Master the Markets</h1>
+                    <p>Learn trading from the ground up with interactive lessons, real-time chart simulations, and hands-on practice. No experience needed.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateTo('learn')">Start Learning</button>
+                        <button class="btn btn-outline" onclick="navigateTo('simulator')">Try Simulator</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <h2>What You'll Learn</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">I</div>
+                        <h3>Trading Fundamentals</h3>
+                        <p>Understand markets, instruments, and how trading works from the basics up.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">II</div>
+                        <h3>Technical Analysis</h3>
+                        <p>Read charts, identify patterns, and use indicators to make informed decisions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">III</div>
+                        <h3>Risk Management</h3>
+                        <p>Protect your capital with position sizing, stop losses, and portfolio management.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">IV</div>
+                        <h3>Trading Psychology</h3>
+                        <p>Master emotions, build discipline, and develop a winning mindset.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="progress-section">
+                <h2>Your Progress</h2>
+                <div class="progress-cards">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-lessons">0</div>
+                        <div class="stat-label">Lessons Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-quizzes">0</div>
+                        <div class="stat-label">Quizzes Passed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-trades">0</div>
+                        <div class="stat-label">Practice Trades</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-pnl">$0</div>
+                        <div class="stat-label">Simulated P&L</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Learn Page -->
+        <div id="page-learn" class="page">
+            <div class="page-header">
+                <h1>Learning Modules</h1>
+                <p>Work through each module at your own pace. Complete quizzes to track your progress.</p>
+            </div>
+            <div class="module-tabs">
+                <button class="tab-btn active" data-level="beginner">Beginner</button>
+                <button class="tab-btn" data-level="intermediate">Intermediate</button>
+                <button class="tab-btn" data-level="advanced">Advanced</button>
+            </div>
+            <div id="module-list" class="module-list"></div>
+            <div id="lesson-view" class="lesson-view hidden">
+                <button class="btn btn-back" onclick="closeLessonView()">&larr; Back to Modules</button>
+                <div id="lesson-content"></div>
+                <div class="lesson-nav">
+                    <button class="btn btn-outline" id="btn-prev-lesson" onclick="prevLesson()">Previous</button>
+                    <button class="btn btn-primary" id="btn-complete-lesson" onclick="completeLesson()">Mark Complete</button>
+                    <button class="btn btn-outline" id="btn-next-lesson" onclick="nextLesson()">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulator Page -->
+        <div id="page-simulator" class="page">
+            <div class="page-header">
+                <h1>Paper Trading Simulator</h1>
+                <p>Practice trading with simulated money. No risk, all the learning.</p>
+            </div>
+            <div class="simulator-layout">
+                <div class="chart-panel">
+                    <div class="chart-controls">
+                        <select id="stock-select">
+                            <option value="AAPL">AAPL - Apple Inc.</option>
+                            <option value="GOOGL">GOOGL - Alphabet Inc.</option>
+                            <option value="MSFT">MSFT - Microsoft Corp.</option>
+                            <option value="AMZN">AMZN - Amazon.com</option>
+                            <option value="TSLA">TSLA - Tesla Inc.</option>
+                        </select>
+                        <div class="timeframe-btns">
+                            <button class="tf-btn active" data-tf="1D">1D</button>
+                            <button class="tf-btn" data-tf="1W">1W</button>
+                            <button class="tf-btn" data-tf="1M">1M</button>
+                            <button class="tf-btn" data-tf="3M">3M</button>
+                        </div>
+                    </div>
+                    <div id="trading-chart"></div>
+                    <div class="chart-indicators">
+                        <label><input type="checkbox" id="toggle-sma" checked> SMA (20)</label>
+                        <label><input type="checkbox" id="toggle-ema"> EMA (12)</label>
+                        <label><input type="checkbox" id="toggle-volume" checked> Volume</label>
+                    </div>
+                </div>
+                <div class="trading-panel">
+                    <div class="account-summary">
+                        <h3>Account</h3>
+                        <div class="account-row">
+                            <span>Balance:</span>
+                            <span id="account-balance">$100,000.00</span>
+                        </div>
+                        <div class="account-row">
+                            <span>Equity:</span>
+                            <span id="account-equity">$100,000.00</span>
+                        </div>
+                        <div class="account-row">
+                            <span>Open P&L:</span>
+                            <span id="account-pnl">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="order-form">
+                        <h3>Place Order</h3>
+                        <div class="form-group">
+                            <label>Order Type</label>
+                            <select id="order-type">
+                                <option value="market">Market Order</option>
+                                <option value="limit">Limit Order</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="limit-price-group" style="display:none">
+                            <label>Limit Price ($)</label>
+                            <input type="number" id="limit-price" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity (shares)</label>
+                            <input type="number" id="order-qty" value="10" min="1" max="10000">
+                        </div>
+                        <div class="form-group">
+                            <label>Stop Loss ($) <small>(optional)</small></label>
+                            <input type="number" id="stop-loss" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Take Profit ($) <small>(optional)</small></label>
+                            <input type="number" id="take-profit" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="order-buttons">
+                            <button class="btn btn-buy" onclick="placeTrade('buy')">Buy</button>
+                            <button class="btn btn-sell" onclick="placeTrade('sell')">Sell</button>
+                        </div>
+                    </div>
+                    <div class="positions-section">
+                        <h3>Open Positions</h3>
+                        <div id="positions-list" class="positions-list">
+                            <p class="empty-state">No open positions</p>
+                        </div>
+                    </div>
+                    <div class="trade-history-section">
+                        <h3>Trade History</h3>
+                        <div id="trade-history" class="trade-history">
+                            <p class="empty-state">No trades yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="page-quiz" class="page">
+            <div class="page-header">
+                <h1>Test Your Knowledge</h1>
+                <p>Challenge yourself with quizzes on each topic. Score 80% or higher to pass.</p>
+            </div>
+            <div id="quiz-select" class="quiz-select">
+                <div class="quiz-card" data-quiz="basics">
+                    <h3>Trading Basics</h3>
+                    <p>10 questions on fundamental concepts</p>
+                    <div class="quiz-meta">
+                        <span class="difficulty beginner">Beginner</span>
+                        <span id="quiz-score-basics" class="quiz-score"></span>
+                    </div>
+                    <button class="btn btn-primary" onclick="startQuiz('basics')">Start Quiz</button>
+                </div>
+                <div class="quiz-card" data-quiz="technical">
+                    <h3>Technical Analysis</h3>
+                    <p>10 questions on charts and indicators</p>
+                    <div class="quiz-meta">
+                        <span class="difficulty intermediate">Intermediate</span>
+                        <span id="quiz-score-technical" class="quiz-score"></span>
+                    </div>
+                    <button class="btn btn-primary" onclick="startQuiz('technical')">Start Quiz</button>
+                </div>
+                <div class="quiz-card" data-quiz="risk">
+                    <h3>Risk Management</h3>
+                    <p>10 questions on protecting capital</p>
+                    <div class="quiz-meta">
+                        <span class="difficulty intermediate">Intermediate</span>
+                        <span id="quiz-score-risk" class="quiz-score"></span>
+                    </div>
+                    <button class="btn btn-primary" onclick="startQuiz('risk')">Start Quiz</button>
+                </div>
+                <div class="quiz-card" data-quiz="psychology">
+                    <h3>Trading Psychology</h3>
+                    <p>10 questions on mindset and discipline</p>
+                    <div class="quiz-meta">
+                        <span class="difficulty advanced">Advanced</span>
+                        <span id="quiz-score-psychology" class="quiz-score"></span>
+                    </div>
+                    <button class="btn btn-primary" onclick="startQuiz('psychology')">Start Quiz</button>
+                </div>
+            </div>
+            <div id="quiz-active" class="quiz-active hidden">
+                <div class="quiz-header">
+                    <span id="quiz-title"></span>
+                    <span id="quiz-progress"></span>
+                </div>
+                <div class="quiz-progress-bar">
+                    <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+                </div>
+                <div id="quiz-question" class="quiz-question"></div>
+                <div id="quiz-options" class="quiz-options"></div>
+                <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+                <button id="quiz-next-btn" class="btn btn-primary hidden" onclick="nextQuestion()">Next Question</button>
+            </div>
+            <div id="quiz-results" class="quiz-results hidden">
+                <div class="results-card">
+                    <h2 id="results-title"></h2>
+                    <div id="results-score" class="results-score"></div>
+                    <p id="results-message"></p>
+                    <div class="results-breakdown" id="results-breakdown"></div>
+                    <div class="results-actions">
+                        <button class="btn btn-outline" onclick="retakeQuiz()">Retake Quiz</button>
+                        <button class="btn btn-primary" onclick="backToQuizzes()">All Quizzes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glossary Page -->
+        <div id="page-glossary" class="page">
+            <div class="page-header">
+                <h1>Trading Glossary</h1>
+                <p>Quick reference for essential trading terminology.</p>
+            </div>
+            <div class="glossary-search">
+                <input type="text" id="glossary-search-input" placeholder="Search terms..." oninput="filterGlossary()">
+            </div>
+            <div class="glossary-filters">
+                <button class="filter-btn active" data-cat="all" onclick="filterCategory('all')">All</button>
+                <button class="filter-btn" data-cat="basics" onclick="filterCategory('basics')">Basics</button>
+                <button class="filter-btn" data-cat="orders" onclick="filterCategory('orders')">Orders</button>
+                <button class="filter-btn" data-cat="analysis" onclick="filterCategory('analysis')">Analysis</button>
+                <button class="filter-btn" data-cat="risk" onclick="filterCategory('risk')">Risk</button>
+            </div>
+            <div id="glossary-list" class="glossary-list"></div>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
